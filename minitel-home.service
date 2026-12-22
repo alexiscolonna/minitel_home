@@ -1,0 +1,14 @@
+[Unit]
+Description=Minitel home screen
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=__USER__
+SupplementaryGroups=dialout
+ExecStart=/usr/bin/python3 __DIR__/minitel_home.py --port /dev/ttyUSB0
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
